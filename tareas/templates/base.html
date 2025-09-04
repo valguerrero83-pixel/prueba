@@ -11,15 +11,21 @@
 <nav class="navbar navbar-expand-lg bg-dark navbar-dark">
   <div class="container">
     <a class="navbar-brand" href="/">Django App</a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" 
+    aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
+
     <div class="collapse navbar-collapse" id="navbarNav">
       <ul class="navbar-nav ms-auto">
+
         <li class="nav-item">
           <a class="nav-link" href="/">Home</a>
         </li>
+
         {% if user.is_authenticated %}
+
         <li class="nav-item">
           <a href="{% url 'tareas' %}" class="nav-link">Tareas Pendientes</a>
         </li>
@@ -27,51 +33,28 @@
           <a  href="{% url 'tareas_completadas' %}" class="nav-link" >Tareas Completadas</a>
         </li>
         <li class="nav-item">
-          <a  href="/tareas/crear_tareas" class="nav-link" >Crear Tareas</a>
+          <a  href="{% url 'crear_tareas' %}" class="nav-link" >Crear Tareas</a>
         </li>
         <li class="nav-item">
-          <a  href="/logout/" class="nav-link" >Cerrar Sesion</a> 
+          <a  href="{% url 'cerrar' %}" class="nav-link" >Cerrar Sesion</a> 
         </li>
+
         {% else %}
+
         <li class="nav-item">
-          <a  href="/inscripcion/" class="nav-link" >Inscripción</a>
+          <a  href="{% url 'inscripcion' %}" class="nav-link" >Inscripción</a>
         </li>
         <li class="nav-item">
-          <a  href="/signin/" class="nav-link" >Login</a>
+          <a  href="{% url 'login' %}" class="nav-link" >Login</a>
         </li>
+
         {% endif %}
+
       </ul>
     </div>
   </div>
 </nav>
-    <!-- <nav>
-        <ul>
-            <li>
-                <a href="/">Home</a>
-            </li>
-            {% if user.is_authenticated %}
-            <li>
-                <a href="{% url 'tareas' %}">Tareas Pendientes</a>
-            </li>
-            <li>
-                <a href="{% url 'tareas_completadas' %}">Tareas Completadas</a>
-            </li>
-            <li>
-                <a href="/tareas/crear_tareas">Crear Tareas</a>
-            </li>
-            <li>
-                <a href="/logout/">Cerrar Sesion</a>
-            </li>
-            {% else %}
-            <li>
-                <a href="/inscripcion/">Inscripción</a>
-            </li>
-            <li>
-                <a href="/signin/">Login</a>
-            </li>
-            {% endif %}
-        </ul>
-    </nav> -->
+
 <div class="container mt-4">
     {% block content %}
     {% endblock %}
