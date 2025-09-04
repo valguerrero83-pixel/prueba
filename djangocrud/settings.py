@@ -85,7 +85,9 @@ DATABASES = {
         default='postgresql://postgres:password@localhost:5432/mysite',
         conn_max_age=600
     )
-    }
+}
+
+
 
 
 

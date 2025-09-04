@@ -73,7 +73,7 @@ def signin (request):
 def crear_tareas (request):
     if request.method == 'GET':
         return render(request, 'crear_tareas.html', {
-            'from': CrearForm()
+            'form': CrearForm()
         })
     else:
         try:
