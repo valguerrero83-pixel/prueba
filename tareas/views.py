@@ -62,7 +62,7 @@ def signin (request):
         )
         if user is None:
             return render(request, 'signin.html', {
-                'form': AuthenticationForm,
+                'form': AuthenticationForm(),
                 'error': 'El usuario o la contraseña son incorrectos'
             })
         else:
@@ -73,7 +73,7 @@ def signin (request):
 def crear_tareas (request):
     if request.method == 'GET':
         return render(request, 'crear_tareas.html', {
-            'from': CrearForm
+            'from': CrearForm()
         })
     else:
         try:
